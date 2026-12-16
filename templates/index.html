@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cyberbullying Detection | Sentiment Analysis</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', path='style.css') }}">
+</head>
+
+<body>
+
+    <!-- ================= HERO ================= -->
+
+    <section class="hero">
+
+        <img
+            src="{{ url_for('static', path='images/hero.png') }}"
+            alt="Cyberbullying Detection"
+            class="hero-image"
+        >
+
+        <div class="hero-content">
+
+            <span class="hero-badge">
+                AI-POWERED DETECTION SYSTEM
+            </span>
+
+            <h1>
+                Detect Harmful Content<br>
+                with Deep Learning
+            </h1>
+
+            <p>
+                Analyze tweets using a Regularized LSTM
+                deep learning model trained for
+                six-class cyberbullying classification.
+            </p>
+
+            <a href="#analyzer" class="hero-button">
+                Analyze a Tweet
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= INTRODUCTION ================= -->
+
+    <section class="section">
+
+        <div class="section-image">
+
+            <img
+                src="{{ url_for('static', path='images/cyberbullying.jpg') }}"
+                alt="Cyberbullying illustration"
+            >
+
+        </div>
+
+        <div class="section-content">
+
+            <span class="section-label">
+                UNDERSTANDING THE PROBLEM
+            </span>
+
+            <h2>
+                What is Cyberbullying?
+            </h2>
+
+            <p>
+                Cyberbullying involves harmful, abusive, threatening,
+                or disrespectful behavior communicated through digital
+                platforms such as social media and online communities.
+            </p>
+
+            <p>
+                Our system analyzes textual content and identifies
+                the category that best matches the detected content.
+            </p>
+
+            <div class="feature-list">
+
+                <div>✓ Age-related content</div>
+                <div>✓ Ethnicity-related content</div>
+                <div>✓ Gender-related content</div>
+                <div>✓ Religion-related content</div>
+                <div>✓ Other cyberbullying</div>
+                <div>✓ Non-cyberbullying content</div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= HOW IT WORKS ================= -->
+
+    <section class="section section-reverse">
+
+        <div class="section-content">
+
+            <span class="section-label">
+                DEEP LEARNING SYSTEM
+            </span>
+
+            <h2>
+                How Does the System Work?
+            </h2>
+
+            <p>
+                The system converts the tweet into numerical
+                sequences using the trained tokenizer and then
+                processes those sequences through a Regularized
+                LSTM neural network.
+            </p>
+
+            <div class="steps">
+
+                <div class="step">
+                    <span>01</span>
+                    <div>
+                        <h3>Enter Tweet</h3>
+                        <p>
+                            The user provides text for analysis.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <span>02</span>
+                    <div>
+                        <h3>Process Text</h3>
+                        <p>
+                            The tokenizer converts text into sequences
+                            and pads them to the required length.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <span>03</span>
+                    <div>
+                        <h3>LSTM Prediction</h3>
+                        <p>
+                            The trained model analyzes the sequence
+                            and calculates probabilities.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <span>04</span>
+                    <div>
+                        <h3>Display Result</h3>
+                        <p>
+                            The predicted category and confidence
+                            are displayed to the user.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="section-image">
+
+            <img
+                src="{{ url_for('static', path='images/harmful-content.jpg') }}"
+                alt="Online harmful content"
+            >
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= ANALYZER ================= -->
+
+    <section class="analyzer-section" id="analyzer">
+
+        <div class="analyzer-header">
+
+            <span class="section-label">
+                AI TEXT ANALYZER
+            </span>
+
+            <h2>
+                Analyze a Tweet
+            </h2>
+
+            <p>
+                Enter a tweet below and let the LSTM model
+                classify its content.
+            </p>
+
+        </div>
+
+
+        <div class="analyzer-card">
+
+            <label for="tweet">
+                Enter Tweet
+            </label>
+
+            <textarea
+                id="tweet"
+                placeholder="Type or paste a tweet here..."
+                maxlength="5000"
+            ></textarea>
+
+            <div class="character-count">
+                <span id="charCount">0</span> / 5000
+            </div>
+
+
+            <div class="button-group">
+
+                <button id="analyzeBtn">
+                    Analyze Tweet
+                </button>
+
+                <button id="clearBtn">
+                    Clear
+                </button>
+
+            </div>
+
+
+            <div id="loading" class="loading hidden">
+                Analyzing tweet...
+            </div>
+
+            <div id="error" class="error hidden"></div>
+
+        </div>
+
+
+        <!-- ================= RESULT ================= -->
+
+        <div id="result" class="result-card hidden">
+
+            <div class="result-header">
+
+                <div>
+                    <span class="section-label">
+                        ANALYSIS RESULT
+                    </span>
+
+                    <h2>
+                        Prediction
+                    </h2>
+                </div>
+
+            </div>
+
+
+            <div class="prediction-summary">
+
+                <div class="prediction-item">
+
+                    <span class="result-label">
+                        Predicted Category
+                    </span>
+
+                    <span
+                        id="prediction"
+                        class="prediction"
+                    ></span>
+
+                </div>
+
+
+                <div class="prediction-item">
+
+                    <span class="result-label">
+                        Confidence
+                    </span>
+
+                    <span
+                        id="confidence"
+                        class="confidence"
+                    ></span>
+
+                </div>
+
+            </div>
+
+
+            <div class="probability-section">
+
+                <h3>
+                    Class Probabilities
+                </h3>
+
+                <div id="probabilities"></div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= MODEL INFO ================= -->
+
+    <section class="model-section">
+
+        <div class="model-header">
+
+            <span class="section-label">
+                MODEL INFORMATION
+            </span>
+
+            <h2>
+                Regularized LSTM
+            </h2>
+
+            <p>
+                The prediction system is powered by a trained
+                deep learning model for six-class text classification.
+            </p>
+
+        </div>
+
+
+        <div class="model-grid">
+
+            <div class="model-card">
+                <span class="model-number">86.57%</span>
+                <span class="model-title">Test Accuracy</span>
+            </div>
+
+            <div class="model-card">
+                <span class="model-number">85.10%</span>
+                <span class="model-title">Macro F1 Score</span>
+            </div>
+
+            <div class="model-card">
+                <span class="model-number">128</span>
+                <span class="model-title">LSTM Units</span>
+            </div>
+
+            <div class="model-card">
+                <span class="model-number">6</span>
+                <span class="model-title">Classes</span>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <p>
+            Cyberbullying Detection System
+        </p>
+
+        <span>
+            TensorFlow • Keras • FastAPI • Regularized LSTM
+        </span>
+
+    </footer>
+
+
+    <script src="{{ url_for('static', path='script.js') }}"></script>
+
+</body>
+
+</html>

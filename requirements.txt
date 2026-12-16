@@ -1,0 +1,23 @@
+# Deep Learning
+tensorflow==2.22.0
+keras==3.16.0
+h5py==3.14.0
+
+# Data Processing and Machine Learning
+numpy==2.5.5
+pandas==3.1.2
+scikit-learn==1.10.0
+
+# Data Visualization
+matplotlib==3.11.2
+
+# Jupyter Notebook
+jupyter==1.1.1
+ipykernel==7.4.0
+
+# FastAPI Backend
+fastapi==0.168.1
+uvicorn==0.58.0
+Jinja2==3.1.6
+pydantic==2.14.4
+python-multipart==0.0.34
